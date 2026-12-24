@@ -2,21 +2,16 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: ["**"]
   pull_request:
-    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-  linux:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-      - run: cargo fmt --check
-      - run: cargo clippy --locked --all-targets -- -D warnings
-      - run: cargo test --locked
-      - run: cargo build --locked
-      - run: python3 tests/linux_smoke.py
-      - run: cargo build --release --locked
+      - uses: actions/checkout@v7
+      - uses: extractions/setup-just@v4
+      - run: just setup check-all

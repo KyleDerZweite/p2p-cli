@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reproducible failure or accessibility barrier
+body:
+  - type: markdown
+    attributes:
+      value: Remove sensitive data, keys, and invitations. Follow SECURITY.md for vulnerabilities.
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      description: Include a commit or release, Linux distro, and terminal emulator if known.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
