@@ -4,7 +4,7 @@ p2p-cli connects directly over TCP. Neither peer needs an account, public addres
 
 ## Getting connected
 
-Follow the [quick start](../README.md) to install the client, generate an invitation, and start the listener. `--invite` prints the invitation and exits; start chat separately with the same profile and port. Both applications must stay running.
+Follow the [quick start](../../README.md) to install the client, generate an invitation, and start the listener. `--invite` prints the invitation and exits; start chat separately with the same profile and port. Both applications must stay running.
 
 Linux interface enumeration uses `ip` from iproute2. If it is missing, discovery falls back to the default IPv4 route and reports the limitation.
 

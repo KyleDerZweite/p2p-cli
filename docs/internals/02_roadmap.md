@@ -34,20 +34,8 @@ Mock router responses to test consent, lease bounds, renewal, cleanup, malformed
 
 Every phase preserves authenticated encryption, encrypted local history, bounded I/O, and actionable diagnostics. Arbitrary router pairs may remain unreachable.
 
-Use current stable Rust with the `rustfmt` and `clippy` components, a C compiler
-for bundled SQLite, and Python 3 for the Linux terminal tests. The Python test uses
-only the standard library and needs no pip packages. Run the checks from the
-repository root on Linux, with iproute2 installed for address discovery. CI uses
-the committed Cargo lockfile for Clippy, tests, and builds. Run:
-
-```sh
-cargo fmt --check
-cargo clippy --locked --all-targets -- -D warnings
-cargo test --locked
-cargo build --locked
-python3 tests/linux_smoke.py
-cargo build --release --locked
-```
+Run `just check-all` from the repository root on Linux (see
+[development](../operations/00_development.md) for prerequisites and CI parity).
 
 Compatibility ends at the old per-message transport because its routing and channel-authentication defects cannot be safely negotiated. Existing keys and encrypted history remain readable; random-session history is retained without automatic identity reassignment.
 
