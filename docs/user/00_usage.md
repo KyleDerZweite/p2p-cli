@@ -28,4 +28,4 @@ The listener presses `a` to accept and remember the identity, `o` to accept once
 
 Messages appear locally when queued. There are no delivery receipts or automatic retransmission; if a connection fails during a send, delivery can be uncertain. Reconnect explicitly. The protocol intentionally rejects older per-message-connection versions. Use the same current version on both sides.
 
-See the [quick start](../README.md) for connecting two peers and [Linux troubleshooting](linux.md) for address selection and diagnostics. [Security and storage](../SECURITY.md) explains the local policies.
+See the [quick start](../../README.md) for connecting two peers and [Linux networking](01_linux_networking.md) for address selection and diagnostics. [Security and storage](../../SECURITY.md) explains the local policies.

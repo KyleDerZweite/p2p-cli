@@ -1,0 +1,14 @@
+{
+  "scripts": {
+    "setup": {
+      "name": "Setup Worktree",
+      "command": "just setup",
+      "runOnWorktreeCreate": true
+    },
+    "dev": {
+      "name": "Dev",
+      "command": "just dev",
+      "stopOnSettle": true
+    }
+  }
+}

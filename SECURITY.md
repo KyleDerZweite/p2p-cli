@@ -1,4 +1,17 @@
-# Security
+# Security policy
+
+## Report a vulnerability
+
+Open **Security → Report a vulnerability** in this repository, or email
+security@kylehub.dev privately. Keep sensitive details out of public issues and
+pull requests.
+
+Include the affected version or commit, prerequisites, a minimal reproduction
+using synthetic data, and the impact you observed. Remove private keys,
+invitations, and personal information. Coordinate public disclosure with the
+maintainers.
+
+## Transport, authentication, and threat model
 
 Every policy uses the same Noise XX transport with X25519, ChaCha20-Poly1305, and BLAKE2s. Both peers sign the completed handshake transcript with Ed25519 before sending application messages. Signatures separate the two roles and protocol version. Each conversation has a fresh transport. Application envelopes remain signed, with identity, session-state, timestamp, and replay checks.
 
@@ -20,8 +33,8 @@ The cryptographic implementation has not received an independent audit.
 ## Dependency maintenance
 
 Dependabot checks Cargo dependencies and GitHub Actions weekly. Keep `Cargo.lock`
-committed and validate dependency updates with the locked checks in
-[the implementation plan](docs/PLANNING.md#release-gates). Maintainers can also run
+committed and validate dependency updates with `just check-all` as documented in
+[development](docs/operations/00_development.md). Maintainers can also run
 `cargo audit --deny warnings` with cargo-audit installed to check the lockfile
 against RustSec advisories, including unsoundness notices. A passing dependency
 audit does not establish that the protocol or cryptographic implementation is safe.
