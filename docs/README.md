@@ -9,7 +9,7 @@
 
 - [Glossary](internals/00_glossary.md)
 - [Architecture](internals/01_architecture.md)
-- [Roadmap and implementation plan](internals/02_roadmap.md)
+- [Roadmap and implementation status](internals/02_roadmap.md)
 
 ## Operations
 

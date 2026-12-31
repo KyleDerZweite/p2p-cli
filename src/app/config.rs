@@ -95,3 +95,55 @@ impl AppConfig {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::SecurityLevel;
+
+    #[test]
+    fn parses_numeric_and_named_levels() {
+        for (input, expected) in [
+            ("0", SecurityLevel::Quick),
+            ("quick", SecurityLevel::Quick),
+            ("1", SecurityLevel::Tofu),
+            ("tofu", SecurityLevel::Tofu),
+            ("2", SecurityLevel::Secure),
+            ("secure", SecurityLevel::Secure),
+            ("3", SecurityLevel::Maximum),
+            ("max", SecurityLevel::Maximum),
+            ("maximum", SecurityLevel::Maximum),
+        ] {
+            assert_eq!(SecurityLevel::from_str(input).unwrap(), expected);
+        }
+    }
+
+    #[test]
+    fn rejects_unknown_levels() {
+        assert!(SecurityLevel::from_str("paranoid").is_err());
+        assert!(SecurityLevel::from_str("4").is_err());
+    }
+
+    #[test]
+    fn only_maximum_disables_persistent_history() {
+        assert!(!SecurityLevel::Quick.disable_persistent_history());
+        assert!(!SecurityLevel::Tofu.disable_persistent_history());
+        assert!(!SecurityLevel::Secure.disable_persistent_history());
+        assert!(SecurityLevel::Maximum.disable_persistent_history());
+    }
+
+    #[test]
+    fn negotiation_uses_the_weaker_policy() {
+        assert_eq!(
+            SecurityLevel::Maximum.negotiate_with(SecurityLevel::Quick),
+            SecurityLevel::Quick
+        );
+        assert_eq!(
+            SecurityLevel::Tofu.negotiate_with(SecurityLevel::Secure),
+            SecurityLevel::Tofu
+        );
+        assert_eq!(
+            SecurityLevel::Secure.negotiate_with(SecurityLevel::Maximum),
+            SecurityLevel::Secure
+        );
+    }
+}

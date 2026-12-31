@@ -32,10 +32,13 @@ Run the full CI-equivalent gate before opening a pull request:
 just check-all
 ```
 
-`just check-all` runs `cargo fmt --check`,
+`just check-all` runs the Markdown link check, `cargo fmt --check`,
 `cargo clippy --locked --all-targets -- -D warnings`, `cargo test --locked`,
 `cargo build --locked`, `python3 tests/linux_smoke.py`, and
 `cargo build --release --locked`.
+
+Run `just docs-check` after moving or renaming documentation. It checks local
+Markdown and HTML links and heading anchors without making network requests.
 
 Maintainers can also run `cargo audit --deny warnings` with `cargo-audit`
 installed to check `Cargo.lock` against RustSec advisories.

@@ -220,7 +220,7 @@ impl App {
                     && self.state.connection_status == ConnectionStatus::Establishing {
                     if self.pending_candidates.is_empty() {
                         self.reset_connection_state();
-                        self.add_system_message("No candidate succeeded. See --diagnose and docs/linux.md; try reversing who connects.".into());
+                        self.add_system_message("No candidate succeeded. Restart with --diagnose for reachability details, or try reversing who connects.".into());
                     } else {
                         self.queue_next_candidate();
                     }

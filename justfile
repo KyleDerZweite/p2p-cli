@@ -4,7 +4,7 @@ setup:
 dev:
     cargo run --locked -- --diagnose
 
-check-changed: lint test
+check-changed: docs-check lint test
 
 check-all: check-changed build smoke build-release
 
@@ -13,6 +13,9 @@ test:
 
 smoke: build
     python3 tests/linux_smoke.py
+
+docs-check:
+    python3 scripts/check_markdown_links.py
 
 lint:
     cargo fmt --check
